@@ -1,0 +1,18 @@
+{
+  "name": "n8n-whatsapp-official-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A ready n8n workflow that answers WhatsApp messages on Meta's WhatsApp Cloud API through ZapClaw.",
+  "license": "MIT",
+  "homepage": "https://zapclaw.app/n8n-whatsapp-official-api.html?utm_source=github&utm_medium=referral&utm_campaign=n8n-whatsapp-official-api",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zapclaw/n8n-whatsapp-official-api.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

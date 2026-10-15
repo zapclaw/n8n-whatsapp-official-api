@@ -1,0 +1,2 @@
+# LF everywhere, so the workflow JSON is the same bytes on every checkout.
+* text=auto eol=lf
