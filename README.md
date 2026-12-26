@@ -49,8 +49,8 @@ Connecting a number needs the WhatsApp Business app on it and a few other things
 [the checklist][req].
 
 1. **Connect your number.** [Sign up at ZapClaw][register] and connect the number through
-   Meta's Embedded Signup. The Free plan covers 500 messages a month on 1 number, with no
-   card.
+   Meta's Embedded Signup. The free trial covers 2,000 messages, sent and received, once,
+   with no card and no deadline.
 2. **Create an API key.** In ZapClaw, open **API Keys**, create a key and copy it right
    away: it is not shown again.
 3. **Import the workflow.** In n8n, open the workflow menu (the three dots in the canvas
@@ -257,12 +257,12 @@ The Make and Zapier details were checked on their documentation on 2026-10-15.
 - **The answer fails with 422 and `meta_code: 131047`.** The 24-hour window is closed:
   send a template.
 - **The answer fails with 402.** Read `code` in the answer.
-  `message_quota_exceeded`: the Free plan's 500 messages for the month are used up. Until
-  the allowance resets or you subscribe, sending pauses and new messages are held instead
-  of posted to your webhook, so messages also stop reaching n8n.
+  `message_quota_exceeded`: the free trial's 2,000 messages are used up. Until you
+  subscribe, sending pauses and new messages wait in a queue instead of being posted to
+  your webhook, so messages also stop reaching n8n.
   `credit_balance_depleted`: a paid plan went past its included messages with the prepaid
-  balance used up. Add credit in the dashboard to send again; incoming messages keep
-  arriving. [Plans][pricing].
+  balance used up. Until you add credit in the dashboard or the next cycle begins, sending
+  pauses and new messages wait in the queue the same way. [Plans][pricing].
 - **One message runs the workflow twice.** n8n took more than 10 seconds to answer, or
   did not answer `2xx`, and ZapClaw tried again. Keep the Webhook node answering right
   away, or drop repeats by `body.data.message_id`.

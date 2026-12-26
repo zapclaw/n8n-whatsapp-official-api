@@ -53,8 +53,8 @@ Para conectar un número, necesitas la app de WhatsApp Business en él y algunas
 [la lista completa][req].
 
 1. **Conecta tu número.** [Regístrate en ZapClaw][register] y conecta el número con el
-   Embedded Signup de Meta. El plan gratuito cubre 500 mensajes al mes en 1 número, sin
-   tarjeta.
+   Embedded Signup de Meta. La prueba gratis cubre 2,000 mensajes, enviados y recibidos,
+   una sola vez, sin tarjeta y sin plazo.
 2. **Crea una clave de API.** En ZapClaw, abre **Claves de API**, crea una clave y cópiala
    en ese momento: no se vuelve a mostrar.
 3. **Importa el workflow.** En n8n, abre el menú del workflow (los tres puntos en el
@@ -269,12 +269,13 @@ el 15 de octubre de 2026.
 - **La respuesta falla con 422 y `meta_code: 131047`.** La ventana de 24 horas se cerró:
   envía una plantilla.
 - **La respuesta falla con 402.** Lee el `code` de la respuesta.
-  `message_quota_exceeded`: se agotaron los 500 mensajes del mes del plan gratuito. Hasta
-  que se renueven o te suscribas, el envío se pausa y los mensajes nuevos quedan retenidos
-  en lugar de llegar a tu webhook, así que también dejan de llegar a n8n.
+  `message_quota_exceeded`: se agotaron los 2,000 mensajes de la prueba gratis. Hasta que
+  te suscribas, el envío se pausa y los mensajes nuevos esperan en una fila en lugar de
+  llegar a tu webhook, así que también dejan de llegar a n8n.
   `credit_balance_depleted`: un plan de pago superó los mensajes incluidos con el saldo
-  prepago agotado. Añade crédito en el panel para volver a enviar; los mensajes entrantes
-  siguen llegando. [Planes][pricing].
+  prepago agotado. Hasta que agregues crédito en el panel o empiece el siguiente ciclo, el
+  envío se pausa y los mensajes nuevos esperan en la fila de la misma forma.
+  [Planes][pricing].
 - **Un mensaje ejecuta el workflow dos veces.** n8n tardó más de 10 segundos en
   responder, o no respondió `2xx`, y ZapClaw lo intentó de nuevo. Deja que el nodo Webhook
   responda de inmediato, o descarta las repeticiones por `body.data.message_id`.

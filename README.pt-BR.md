@@ -50,8 +50,8 @@ Para conectar um número, ele precisa do app WhatsApp Business e de mais algumas
 [a lista completa][req].
 
 1. **Conecte o seu número.** [Crie a sua conta no ZapClaw][register] e conecte o número
-   pelo Embedded Signup da Meta. O plano Grátis cobre 500 mensagens por mês em 1 número,
-   sem cartão.
+   pelo Embedded Signup da Meta. O teste grátis cobre 2.000 mensagens, enviadas e
+   recebidas, uma única vez, sem cartão e sem prazo.
 2. **Crie uma chave de API.** No ZapClaw, abra **Chaves de API**, crie uma chave e copie
    na hora: ela não aparece de novo.
 3. **Importe o workflow.** No n8n, abra o menu do workflow (os três pontos no cabeçalho do
@@ -260,12 +260,12 @@ cabeçalhos. Os detalhes do Make e do Zapier foram conferidos na documentação 
 - **A resposta falha com 422 e `meta_code: 131047`.** A janela de 24 horas fechou: mande
   um template.
 - **A resposta falha com 402.** Leia o `code` da resposta.
-  `message_quota_exceeded`: as 500 mensagens do mês do plano Grátis acabaram. Até a
-  franquia renovar ou você assinar, o envio pausa e as mensagens novas ficam retidas em vez
-  de ir para o seu webhook, então elas também param de chegar no n8n.
+  `message_quota_exceeded`: as 2.000 mensagens do teste grátis acabaram. Até você assinar,
+  o envio pausa e as mensagens novas esperam numa fila em vez de ir para o seu webhook,
+  então elas também param de chegar no n8n.
   `credit_balance_depleted`: um plano pago passou das mensagens incluídas com o saldo
-  pré-pago esgotado. Adicione crédito no painel para voltar a enviar; as mensagens recebidas
-  continuam chegando. [Planos][pricing].
+  pré-pago esgotado. Até você adicionar crédito no painel ou o próximo ciclo começar, o
+  envio pausa e as mensagens novas esperam na fila do mesmo jeito. [Planos][pricing].
 - **Uma mensagem roda o workflow duas vezes.** O n8n levou mais de 10 segundos para
   responder, ou não respondeu `2xx`, e o ZapClaw tentou de novo. Deixe o nó Webhook
   respondendo na hora, ou descarte repetições por `body.data.message_id`.
