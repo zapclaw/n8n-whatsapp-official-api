@@ -72,5 +72,6 @@
     "Incoming text only": {
       "main": [[{ "node": "Reply through ZapClaw", "type": "main", "index": 0 }]]
     }
-  }
+  },
+  "settings": { "executionOrder": "v1" }
 }

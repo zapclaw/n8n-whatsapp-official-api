@@ -1,0 +1,101 @@
+{
+  "name": "ZapClaw node: answer WhatsApp messages",
+  "nodes": [
+    {
+      "parameters": {
+        "events": [
+          "message.received"
+        ]
+      },
+      "id": "0d5b7c1e-3a92-4f60-8b14-7e2c9a6d5f01",
+      "name": "WhatsApp message received",
+      "type": "n8n-nodes-zapclaw.zapClawTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4c8e2f7a-91b5-4d3e-a06f-2b7d5e1c8a93"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6a1f4d83-2c7b-4e95-9d08-5b3e7f1a2c64",
+              "leftValue": "={{ $json.data.type }}",
+              "rightValue": "text",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7f3a9e24-5d18-4b6c-8e71-0c4d2a9b6e02",
+      "name": "Incoming text only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendText",
+        "from": {
+          "__rl": true,
+          "mode": "number",
+          "value": "={{ $json.account.display_phone_number }}"
+        },
+        "to": "={{ $json.data.from || $json.data.user_id }}",
+        "text": "={{ $json.data.text.body }}",
+        "options": {}
+      },
+      "id": "b2e6c8f0-4a17-4d39-9c52-8f1e3d7a5b03",
+      "name": "Reply through ZapClaw",
+      "type": "n8n-nodes-zapclaw.zapClaw",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "WhatsApp message received": {
+      "main": [
+        [
+          {
+            "node": "Incoming text only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incoming text only": {
+      "main": [
+        [
+          {
+            "node": "Reply through ZapClaw",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
